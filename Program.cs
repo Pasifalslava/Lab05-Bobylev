@@ -97,3 +97,33 @@ switch (level)
         Console.WriteLine("Продвинутый уровень");
         break;
 }
+
+// --- Самостоятельная задача А: Время года (switch expression) ---
+Console.WriteLine("\n=== Самостоятельная задача А ===");
+Console.Write("Введите номер месяца (1-12): ");
+int month = int.Parse(Console.ReadLine()!);
+
+string season = month switch
+{
+    12 or 1 or 2 => "Зима",
+    3 or 4 or 5 => "Весна",
+    6 or 7 or 8 => "Лето",
+    9 or 10 or 11 => "Осень",
+    _ => "Неверный месяц"
+};
+Console.WriteLine(season);
+
+// --- Самостоятельная задача Б: Категория возраста (диапазоны) ---
+Console.WriteLine("\n=== Самостоятельная задача Б ===");
+Console.Write("Введите возраст: ");
+int personAge = int.Parse(Console.ReadLine()!);
+
+string ageCategory = personAge switch
+{
+    < 0 => "Ошибка",
+    >= 0 and <= 6 => "Ребёнок",
+    >= 7 and <= 17 => "Подросток",
+    >= 18 and <= 64 => "Взрослый",
+    >= 65 => "Пенсионер"
+};
+Console.WriteLine(ageCategory);
