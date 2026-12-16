@@ -49,3 +49,51 @@ string tempResult = temperature switch
 };
 
 Console.WriteLine($"Температура {temperature}°C -> {tempResult}");
+
+// --- Шаг 4.1: not (отдельный доступ для teacher, остальным кроме admin — ограниченный) ---
+Console.WriteLine("\n=== Шаг 4.1 (not) ===");
+string role = "teacher";
+
+string accessResult = role switch
+{
+    "admin" => "Полный доступ",
+    "teacher" => "Доступ преподавателя",
+    not "admin" => "Ограниченный доступ"
+};
+
+Console.WriteLine($"Роль '{role}': {accessResult}");
+
+// --- Шаг 4.2: when (вход при age >= 18 и наличии билета) ---
+Console.WriteLine("\n=== Шаг 4.2 (when) ===");
+int age = 20;
+bool hasTicket = false;
+
+switch (age)
+{
+    case >= 18 when hasTicket:
+        Console.WriteLine("Вход разрешён");
+        break;
+    case >= 18:
+        Console.WriteLine("Нет билета");
+        break;
+    default:
+        Console.WriteLine("Возраст не подходит");
+        break;
+}
+
+// --- Шаг 5: goto case ---
+Console.WriteLine("\n=== Шаг 5 (goto case) ===");
+int level = 2;
+
+switch (level)
+{
+    case 1:
+        Console.WriteLine("Начальный уровень");
+        break;
+    case 2:
+        Console.WriteLine("Средний уровень");
+        goto case 1;
+    case 3:
+        Console.WriteLine("Продвинутый уровень");
+        break;
+}
